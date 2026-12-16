@@ -1,5 +1,12 @@
 # 对内 CLI 工具 · 交互原型
 
+**在线演示：** <https://zhappy.github.io/yidun-cli-manage-inter/>
+
+| 页面 | 链接 |
+| --- | --- |
+| CLI 工具管理 | <https://zhappy.github.io/yidun-cli-manage-inter/> |
+| 认证登录流程 | <https://zhappy.github.io/yidun-cli-manage-inter/views/auth.html> |
+
 易盾运营后台「CLI 工具管理」与「运营后台账号认证登录」两端的可点击原型。双击 `index.html` 即可在浏览器中打开，无需安装依赖。
 
 ## 演示路径
