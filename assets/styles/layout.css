@@ -157,6 +157,7 @@
 .app-body { display: flex; align-items: flex-start; }
 
 .aside {
+  display: none;
   width: var(--side-w); flex: none;
   position: sticky; top: var(--header-h);
   height: calc(100vh - var(--header-h));

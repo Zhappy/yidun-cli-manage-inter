@@ -101,18 +101,8 @@
       </div>
     </header>
     <div class="app-body">
-      <aside class="aside">
-        <nav class="side-nav">${navGroups(root)}</nav>
-        <div class="side-foot">
-          <a class="side-user" href="${root}index.html">
-            <span class="avatar">${esc(u.name.slice(0, 1))}</span>
-            <span class="su-b"><b>${esc(u.name)}</b><span>${esc(u.role)}</span></span>
-          </a>
-        </div>
-      </aside>
       <div class="main">
         <div class="crumb">
-          <button class="icon-btn sm" data-collapse title="折叠菜单">${icon('menu', 16)}</button>
           <a class="c-item" href="${root}index.html">${esc(p.name)}</a>
           <span class="c-sep">${icon('chevron-right', 12)}</span>
           <span class="c-item">${esc(groupOf(page))}</span>
@@ -143,9 +133,6 @@
     const host = appEl.querySelector('#page-host');
     const key = k => `${A.storageKey}.${k}`;
 
-    const openGroups = JSON.parse(localStorage.getItem(key('nav')) || 'null');
-    if (openGroups) appEl.querySelectorAll('.nav-group').forEach(g => g.classList.toggle('open', openGroups.includes(g.dataset.group)));
-    if (localStorage.getItem(key('collapsed')) === '1' || innerWidth < 1080) appEl.classList.add('collapsed');
 
     appEl.querySelectorAll('[data-pop]').forEach(w => {
       const btn = w.querySelector('[data-pop-btn]');
@@ -166,16 +153,6 @@
       if (href && href !== '#') location.href = root + href;
     }));
 
-    appEl.querySelectorAll('.nav-group-title').forEach(t => t.addEventListener('click', () => {
-      const g = t.parentElement;
-      g.classList.toggle('open');
-      localStorage.setItem(key('nav'), JSON.stringify([...appEl.querySelectorAll('.nav-group.open')].map(x => x.dataset.group)));
-    }));
-    appEl.querySelectorAll('[data-collapse]').forEach(b => b.addEventListener('click', () => {
-      appEl.classList.toggle('collapsed');
-      localStorage.setItem(key('collapsed'), appEl.classList.contains('collapsed') ? '1' : '0');
-      UI.emitResize();
-    }));
 
     const readAll = appEl.querySelector('[data-read-all]');
     if (readAll) readAll.addEventListener('click', () => {
